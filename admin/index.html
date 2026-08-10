@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản trị – Học tiếng Trung nhớ siêu nhanh</title>
+<link rel="stylesheet" href="../css/style.css?v=20260810a">
+<link rel="stylesheet" href="css/admin.css?v=20260810a">
+</head>
+<body>
+
+<header class="banner">
+  <div class="banner-left">
+    <div class="logo-circle">中</div>
+    <div class="brand-text">
+      <div class="brand-slogan">Học tiếng Trung nhớ siêu nhanh</div>
+    </div>
+  </div>
+  <div class="banner-right">
+    <button class="refresh-btn" id="changeAdminPasswordBtn" type="button">Đổi mật khẩu</button>
+    <a class="login-btn" href="../index.html">← Về trang học</a>
+  </div>
+</header>
+
+<div class="login-modal-overlay" id="adminLoginOverlay" style="display:flex">
+  <div class="login-modal">
+    <h3>Đăng nhập quản trị</h3>
+    <div class="admin-field">
+      <label>Mật khẩu</label>
+      <div class="password-input-wrap">
+        <input type="password" id="adminLoginPassword">
+        <button type="button" class="password-toggle-btn" data-target="adminLoginPassword">👁️</button>
+      </div>
+    </div>
+    <div class="login-modal-status" id="adminLoginStatus"></div>
+    <div class="login-modal-actions">
+      <button class="login-modal-btn login-modal-btn-submit" id="adminLoginSubmitBtn" type="button">Đăng nhập</button>
+    </div>
+  </div>
+</div>
+
+<div class="login-modal-overlay" id="changeAdminPasswordOverlay" style="display:none">
+  <div class="login-modal">
+    <h3>Đổi mật khẩu quản trị</h3>
+    <div class="admin-field">
+      <label>Mật khẩu hiện tại</label>
+      <div class="password-input-wrap">
+        <input type="password" id="currentAdminPassword">
+        <button type="button" class="password-toggle-btn" data-target="currentAdminPassword">👁️</button>
+      </div>
+    </div>
+    <div class="admin-field">
+      <label>Mật khẩu mới</label>
+      <div class="password-input-wrap">
+        <input type="password" id="newAdminPassword">
+        <button type="button" class="password-toggle-btn" data-target="newAdminPassword">👁️</button>
+      </div>
+    </div>
+    <div class="admin-field">
+      <label>Nhập lại mật khẩu mới</label>
+      <div class="password-input-wrap">
+        <input type="password" id="confirmAdminPassword">
+        <button type="button" class="password-toggle-btn" data-target="confirmAdminPassword">👁️</button>
+      </div>
+    </div>
+    <div class="login-modal-status" id="changeAdminPasswordStatus"></div>
+    <div class="login-modal-actions">
+      <button class="login-modal-btn login-modal-btn-cancel" id="cancelChangeAdminPasswordBtn" type="button">Hủy</button>
+      <button class="login-modal-btn login-modal-btn-submit" id="submitChangeAdminPasswordBtn" type="button">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<div class="admin-body" id="adminBody" style="display:none">
+  <nav class="admin-tabs">
+    <button class="admin-tab active" type="button" data-tab="content">Nội dung bài học</button>
+  </nav>
+
+  <section class="admin-panel" id="contentPanel">
+    <h2>Nội dung bài học</h2>
+
+    <div class="admin-form" id="curriculumManageBox">
+      <h3>Quản lý Cấp / Bài</h3>
+
+      <div id="unitsManageView">
+        <div class="admin-form-row">
+          <div class="admin-field">
+            <label>Danh sách Cấp</label>
+          </div>
+        </div>
+        <div id="levelListWrap"></div>
+        <div class="admin-form-row">
+          <div class="admin-field">
+            <label>Tên Cấp mới</label>
+            <input type="text" id="newLevelName" placeholder="Sơ cấp 2">
+          </div>
+          <div class="admin-field admin-field-btn">
+            <button type="button" class="admin-btn-primary" id="addLevelBtn">+ Thêm Cấp</button>
+          </div>
+        </div>
+
+        <div class="admin-form-row" style="margin-top:16px;">
+          <div class="admin-field">
+            <label>Chọn Cấp để xem bài</label>
+            <select id="manageUnitLevelPicker"></select>
+          </div>
+        </div>
+        <div id="unitListWrap"></div>
+
+        <div class="admin-form-row" style="margin-top:16px;">
+          <div class="admin-field">
+            <label>Thêm bài vào Cấp</label>
+            <select id="addUnitLevelPicker"></select>
+          </div>
+          <div class="admin-field">
+            <label>Tên bài mới</label>
+            <input type="text" id="newUnitName" placeholder="Bài 2 - Gia đình">
+          </div>
+          <div class="admin-field admin-field-btn">
+            <button type="button" class="admin-btn-primary" id="addUnitBtn">+ Thêm bài</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="unitsComposeView" style="display:none">
+        <button type="button" class="admin-btn-secondary" id="backToUnitListBtn">← Quay lại danh sách bài học</button>
+
+        <div style="margin-top:16px;">
+          <h4 id="composeBreadcrumb"></h4>
+          <select id="unitSelect" style="display:none"></select>
+
+          <form class="admin-form" id="bulkAddForm">
+            <h3>Nhập hàng loạt</h3>
+            <p class="admin-hint">
+              Mỗi dòng 1 từ, định dạng: <code>chữ Hán | pinyin | nghĩa tiếng Việt</code>.
+              Chỉ có chữ Hán thì gõ mỗi dòng 1 từ, hệ thống tự dịch nghĩa (chưa tự tra pinyin, bạn tự điền
+              nếu cần). Bấm "Thêm tất cả" sẽ tự tạo âm thanh tiếng Trung + tiếng Việt cho từng từ.
+            </p>
+            <textarea class="admin-textarea" id="bulkTextarea" rows="8" placeholder="你好 | nǐ hǎo | xin chào
+谢谢 | xièxiè | cảm ơn
+家人"></textarea>
+            <button type="submit" class="admin-btn-primary admin-btn-bulk">Thêm tất cả + tạo âm thanh</button>
+            <div class="admin-status" id="bulkStatus"></div>
+          </form>
+
+          <div id="vocabTableWrap"></div>
+        </div>
+      </div>
+
+      <div class="admin-status" id="curriculumStatus"></div>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js?v=20260810a"></script>
+<script src="js/admin-auth.js?v=20260810a"></script>
+<script src="../js/curriculum-data.js?v=20260810a"></script>
+<script src="js/content-admin.js?v=20260810a"></script>
+<script src="js/curriculum-admin.js?v=20260810a"></script>
+<script src="js/admin-app.js?v=20260810a"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học tiếng Trung nhớ siêu nhanh</title>
+<meta property="og:title" content="Học tiếng Trung nhớ siêu nhanh">
+<meta property="og:description" content="Học từ vựng tiếng Trung qua trò chơi - thẻ đọc, trắc nghiệm, nghe và gõ từ.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css?v=20260810a">
+</head>
+<body>
+
+<header class="banner">
+  <div class="banner-left">
+    <div class="logo-circle">中</div>
+    <div class="brand-text">
+      <div class="brand-slogan">Học tiếng Trung nhớ siêu nhanh</div>
+    </div>
+  </div>
+  <div class="banner-right">
+    <button class="refresh-btn" id="refreshBtn" type="button" title="Bấm nếu bài không cập nhật nội dung mới">🔄 Làm mới</button>
+  </div>
+</header>
+
+<div class="app-body">
+  <button class="sidebar-toggle-btn" id="sidebarToggleBtn" type="button">☰ Menu</button>
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main-content" id="mainContent">
+    <div class="placeholder">Chọn một dạng bài ở menu bên trái để bắt đầu học</div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js?v=20260810a"></script>
+<script src="js/curriculum-data.js?v=20260810a"></script>
+<script src="js/vocab-loader.js?v=20260810a"></script>
+<script src="js/utils.js?v=20260810a"></script>
+<script src="js/flashcard.js?v=20260810a"></script>
+<script src="js/quiz.js?v=20260810a"></script>
+<script src="js/typing.js?v=20260810a"></script>
+<script src="js/missing-letter.js?v=20260810a"></script>
+<script src="js/app.js?v=20260810a"></script>
+</body>
+</html>
